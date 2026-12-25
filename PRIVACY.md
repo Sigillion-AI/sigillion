@@ -1,10 +1,10 @@
 # Sigillion privacy note
 
-3 November 2026. Steddy Nova SRL, Brasov, Romania (trade register J2025042808005, CUI 51973580). Contact:
+25 December 2026. Steddy Nova SRL, Brasov, Romania (trade register J2025042808005, CUI 51973580). Contact:
 info@sigillion.com.
 
-In short: Sigillion runs on your computer and sends nothing to us or to anyone. No account, no telemetry, no update
-check and no licence needed.
+In short: Sigillion runs on your computer and sends nothing to us or to anyone. No account, no telemetry and no update
+check. Personal use needs no licence, except for the features section 3 names.
 
 ## 1. What Sigillion keeps, and where
 
@@ -22,13 +22,28 @@ check and no licence needed.
 - Images and PDFs Claude looked at are not stored: only their size, type, path and a hash.
 - Where: in the folder ~/.sigillion on your computer (SIGILLION_HOME and SIGILLION_STORE choose another): the sealed
   store, a search index beside it, logs (which name files, counts and reasons, never the text of a session), and a
-  receipt for each answer recall and expand gave.
-- Not encrypted yet (encryption of what is kept is planned for the end of 2026): whoever can read your user
-  account's files can read the store, as they can read the transcripts Claude Code itself keeps. On Linux,
-  Sigillion's folders are open to you alone; on Windows they take the permissions of the folder they are in (your
-  user folder, by default).
+  receipt for each answer recall and expand gave (none is kept for an answer that names an encrypted conversation).
+- Not encrypted unless you turn encryption on (from version 0.1.5, on Windows and Linux, with a licence). Without it,
+  whoever can read your user account's files can read the store, as they can read the transcripts Claude Code itself
+  keeps. The new folders Sigillion makes for its store are open to you alone (on Windows, to the computer's
+  administrators and the system too). A folder that was already there keeps its permissions.
+- When you turn encryption on:
+  - Encryption covers what was said and done in your conversations. The names of sessions, the paths of your project
+    folders and the paths of some files stay readable in the folder where Sigillion keeps its memory. If a name or a
+    folder is confidential itself, such as a client's, keep that folder off shared drives and cloud sync.
+  - Conversations saved before you turn encryption on stay as they were: only new ones are encrypted.
+  - If several computers share one Sigillion folder, update every one of them before you turn encryption on: a
+    computer still on an earlier version keeps saving unencrypted.
+  - The key stays with you: a copy on your computer, 24 recovery words you write down and a recovery file in a folder
+    you choose. We never receive any of them. If you lose all three, nobody can open what was encrypted, not even us.
+  - On Windows, the copy on your computer is protected by your Windows account. On Linux it is a file only your
+    account can read, in ~/.sigillion/keys: a backup of your home folder carries it.
+  - It protects a copy of the store taken without the key. It does not protect against a program already running as
+    you on your computer.
 - To delete everything: `sigillion uninstall`, then delete the folder ~/.sigillion (and the folder SIGILLION_STORE
-  names, if you set it). There is nothing to ask us.
+  names, if you set it). If you made them, delete your recovery file and the anchor files too: they are outside that
+  folder. An anchor file holds the store's folder, times and hashes, never the text of a session; the one that
+  `sigillion anchor --setup` makes needs an administrator to delete it. There is nothing to ask us.
 
 ## 2. What reaches your agent's model
 
@@ -40,9 +55,10 @@ check and no licence needed.
 - In Cursor, the brief and the recalled turns become part of your Cursor chat, which Cursor sends to the models it
   uses, under Cursor's terms and your Cursor settings.
 
-## 3. No licence needed; the founder licences
+## 3. Licences
 
-- Sigillion needs no licence and counts no trial.
+- Recording, the brief, search, recall, checking and export need no licence, for personal, non-commercial use. No trial
+  is counted. Encryption, signing, anchors, `sigillion prove` and a third agent tool need a licence.
 - A founder licence names its holder (a name and an e-mail address) and is checked on your computer, offline. We keep
   a record of each licence we issue (its holder, plan and dates) to issue it, to answer you about it and to count the
   500 founder licences; the legal basis is our agreement with you (GDPR Article 6(1)(b)). We keep it for as long as
