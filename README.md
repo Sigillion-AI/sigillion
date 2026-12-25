@@ -33,12 +33,13 @@ Each step comes after the one before has proved itself with other people's numbe
 
 ## Install
 
-Sigillion 0.1.3 is on PyPI. It fixes sessions that could stop saving at a Windows path. 0.1.2 added the Mac with
-Apple silicon; 0.1.1 added Cursor and took the trial out. What each release changed: [CHANGELOG.md](CHANGELOG.md).
+Sigillion 0.1.5 is on PyPI. It adds encryption of what is kept, and signing and anchors: each needs a licence. What
+each release changed: [CHANGELOG.md](CHANGELOG.md).
 
 You need:
-- Windows or Linux on a 64-bit Intel or AMD processor (x86_64); or a Mac with Apple silicon (M1 or later) and macOS 11
-  or later. Not yet: a Mac with an Intel processor, Windows on ARM, ARM Linux, Alpine Linux.
+- Windows or Linux on a 64-bit Intel or AMD processor (x86_64). 0.1.5 has no package for the Mac: on a Mac with Apple
+  silicon (M1 or later) and macOS 11 or later the same commands install 0.1.3, which has no encryption, signing or
+  anchors. Not yet: a Mac with an Intel processor, Windows on ARM, ARM Linux, Alpine Linux.
 - Python 3.10 to 3.14. Python 3.15 needs a C compiler until zstandard, which Sigillion uses, publishes a package for
   it; with 3.14 installed beside it, `pipx install --include-deps --python 3.14 sigillion` needs none (on Linux with
   a pipx older than 1.6: `--python python3.14`).
@@ -64,10 +65,17 @@ Then the commands:
 `sigillion install` is for Claude Code and `sigillion install cursor` for Cursor. Use one of them or both. After
 `sigillion install cursor`, restart Cursor once.
 
-To upgrade from 0.1.0, 0.1.1 or 0.1.2: close every Claude Code session and every Cursor window first. Then run
+Encryption needs one more package. Before you turn it on, run `pipx inject sigillion sqlcipher3==0.6.5`. Then
+`sigillion protect encryption on --recovery-folder FOLDER`, where FOLDER takes your recovery file (a USB stick is
+best).
+
+To upgrade from an earlier version: close every Claude Code session and every Cursor window first. Then run
 `pipx install --include-deps --force sigillion`, then `sigillion install` again (and `sigillion install cursor` if you
-use Cursor). 0.1.0 stops reading your memory back 30 days after its first use; 0.1.1 and later have no trial and read
-everything you kept.
+use Cursor). A session that stays open keeps running the earlier version until it ends. If several computers share
+one Sigillion folder, update every one of them before you turn encryption on: a computer still on an earlier version
+keeps saving unencrypted. Update them together: an earlier version stops searching that folder once 0.1.5 has made
+its search index again. 0.1.0 stops reading your memory back 30 days after its first use; 0.1.1 and later have no
+trial and read everything you kept.
 
 `sigillion status` shows what is kept; `sigillion --help` lists every command. To take it out: `sigillion uninstall`
 (in Cursor: `sigillion uninstall cursor`), then `pipx uninstall sigillion`; what was kept stays in `~/.sigillion` until
@@ -82,14 +90,15 @@ you delete it.
 
 - **Sigillion is free for personal, non-commercial use.** Recording, the brief at a session's start, search and
   recall, receipts and export: all of it, with no trial and no licence key to ask for.
-- **What will be paid, from a later version.** Encryption of what Sigillion keeps; tamper-proofing: each record signed
-  on your computer and anchored so that it can be proved outside your computer, with `sigillion prove` to make the
-  proof of one turn for you to hand to someone; and a third agent tool or more on the same memory. Everything you use
-  today stays free for personal use: any two agent tools on one memory (today Claude Code and Cursor), recording, the
-  brief, search and recall, receipts and export. Checking stays free in every version: `sigillion verify` and
-  `sigillion-reader` check hashes, signatures, anchors and receipts, so anyone you give a proof to can check it with no
-  licence. `sigillion-reader` also lists and extracts everything kept, with or without a licence. A version you already
-  installed keeps the terms it came with. Founder licence holders get the paid features free.
+- **What needs a licence, from 0.1.5.** Encryption of what Sigillion keeps; tamper-proofing: each record signed on
+  your computer and anchored so that it can be proved outside your computer, with `sigillion prove` to make the proof
+  of one turn for you to hand to someone; and a third agent tool or more on the same memory. Each is off until you
+  turn it on. Everything else stays free for personal use: any two agent tools on one memory (today Claude Code and
+  Cursor), recording, the brief, search and recall, receipts and export. Checking stays free in every version:
+  `sigillion verify` and `sigillion-reader` check hashes, signatures, anchors and receipts, so anyone you give a proof
+  to can check it with no licence. `sigillion-reader` also lists and extracts everything kept, with or without a
+  licence. A version you already installed keeps the terms it came with. Founder licence holders get the licensed
+  features free.
 - **Not for companies.** Use for or within a company or another organisation needs our written permission first. So
   does use for work you are paid for. Write to info@sigillion.com.
 - **Not open source and not open core.** There is one Sigillion: closed and free for personal use. We keep it closed
@@ -97,7 +106,9 @@ you delete it.
 - How it ships: the engine compiled; the storage format and the capture (what touches your transcripts) as readable
   source, so you can see exactly what happens to your data. All rights are reserved by Steddy Nova SRL: free to use
   does not mean free to copy, change or resell. The terms: [LICENSE](LICENSE).
-- Already have a founder licence? You will hear from us by e-mail as the project moves forward.
+- Founder licences will be sent in January 2027, after the next release, which adds LangGraph, CrewAI and more. They
+  come by e-mail, to the address you gave us. If you joined through a GitHub issue, we ask you for an address first:
+  a licence is never posted in an issue.
 - To hear about new releases: Watch this repository > Custom > Releases.
 
 ## Join the waitlist

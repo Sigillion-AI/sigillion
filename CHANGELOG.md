@@ -3,6 +3,73 @@
 Every release is also on the [Releases page](https://github.com/Sigillion-AI/sigillion/releases), with the wheels
 and their SHA-256. Watch this repository > Custom > Releases to be told of the next one.
 
+## 0.1.5 (25 December 2026)
+
+Encryption of what is kept, and records signed and anchored. They need a licence. What was free stays free, except
+making a proof (`sigillion prove`).
+
+- Encryption, with a licence, on Windows and Linux: `sigillion protect encryption on --recovery-folder FOLDER`.
+  Before you turn it on, run `pipx inject sigillion sqlcipher3==0.6.5`. Conversations saved before you turn
+  encryption on stay as they were: only new ones are encrypted.
+- The key stays with you: a copy on your computer, 24 recovery words you write down and a recovery file in the folder
+  you name. We never receive any of them. If you lose all three, nobody can open what was encrypted, not even us.
+- Encryption covers what was said and done in your conversations. The names of sessions, the paths of your project
+  folders and the paths of some files stay readable in the folder where Sigillion keeps its memory. If a name or a
+  folder is confidential itself, such as a client's, keep that folder off shared drives and cloud sync.
+- If several computers share one Sigillion folder, update every one of them before you turn encryption on: a computer
+  still on an earlier version keeps saving unencrypted. An earlier version also stops searching that folder once 0.1.5
+  has made its search index again: it says a newer Sigillion made the index. `sigillion verify` and
+  `sigillion status` say when a conversation was saved unencrypted while encryption was on.
+- Search and recall read encrypted conversations on the computer that keeps the key. `sigillion-reader` opens an
+  encrypted store with that computer's key, the 24 words or the recovery file.
+- When a session can't be saved encrypted yet, each new session says so at its start. One that was deleted before it
+  could be saved is listed by `sigillion lost`.
+- Signing and anchors, with a licence: `sigillion protect signing on` and `sigillion protect anchors on`.
+  `sigillion anchor --setup` writes the store's newest segment and its hash where an agent can't change it;
+  `sigillion anchor --to FOLDER` writes them to a USB stick or another disk too.
+- `sigillion prove` needs a licence from this version; in 0.1.3 it needed none. Checking stays free:
+  `sigillion verify` and `sigillion-reader` check hashes, signatures, anchors and receipts with no licence.
+- A third agent tool on the same memory needs a licence. Any two stay free (today Claude Code and Cursor), with
+  recording, the brief, search and recall, and export. The terms: LICENSE, Version 3.
+- `sigillion moved <old folder>`, run from the new folder: a project whose folder was renamed or moved keeps its
+  memory.
+- Recall: `only` keeps the turns of one kind (decided, changed or failed) and `session` those of one session. A word
+  of the question that no turn holds is read as the store's own word one or two letters away, and the answer says so:
+  "(spelling: typed -> read)".
+- Redaction, rules version 6: a secret kept under a secret's name is replaced whatever its shape (a list, a number,
+  a name and value pair); PINs, one-time codes, recovery codes and backup codes are replaced too. A segment sealed by
+  an earlier version is never changed (lossless), so it may still hold such a secret.
+- Windows: a program run as administrator that writes in Sigillion's folders no longer locks you out of them.
+  `sigillion status` names a folder Sigillion can't use, with the command that mends it.
+- Windows: python.org's Python 3.12.8 and 3.13.1 can't turn a protection on (their signing certificates were
+  revoked). `sigillion status` says so, with the way out: update Python, then `pipx reinstall sigillion`.
+- When Sigillion can't save (a folder it can't write to, or can't list), each new session says so at its start and
+  `sigillion status` names the place.
+- A store whose HEAD contradicts its chain is refused, never written over. `sigillion accept-end` shows what going
+  on from its newest segment would accept.
+- A save no longer prepares the store's compression dictionary again each time.
+- Fixed, on Windows, in 0.1.3 too: the worker that saves sessions in the background could take about an hour over
+  a few sessions and keep a processor busy, because Windows held its memory at about 32 MiB.
+- Fixed, in 0.1.3 too: Sigillion saves a queued Claude Code transcript only from Claude Code's own projects folder
+  and follows no link there. Before, someone able to write in Sigillion's folder (a shared drive, a two-way sync)
+  could make it save another `.jsonl` file that you can read.
+- Fixed: a Cursor conversation saved with no project folder could not be opened from its own search result.
+- No package for the Mac in this version. On a Mac with Apple silicon the same command installs 0.1.3, which has no
+  encryption, signing or anchors.
+- To upgrade: close every Claude Code session and every Cursor window first. Then run
+  `pipx install --include-deps --force sigillion`, then `sigillion install` again (and `sigillion install cursor` if
+  you use Cursor). A session that stays open keeps running the earlier version until it ends.
+
+Packages: sigillion 0.1.5 (the engine, compiled), sigillion-capture 0.1.5 and sigillion-format 0.1.5 (readable
+source). Windows and Linux (x86_64).
+
+```
+0d2a865ce855ddcc366f0e65e83f35ef5dddb40efb4ce3d43a0140d55b10aeb2  sigillion-0.1.5-cp310-abi3-win_amd64.whl
+4f0e4fe96e9c829b4572f8c2ac82ce653b02246f78a8646adb88bd32a1072fe8  sigillion-0.1.5-cp310-abi3-manylinux_2_28_x86_64.whl
+91b440aba9c890eb5d72ecdf7ec9b0f2354a4941b49859dede387c09dd833ad8  sigillion_format-0.1.5-py3-none-any.whl
+119f2805e63939840f6eb83b259d813f9a3cb68fbf6462116a7d52e045b5abc1  sigillion_capture-0.1.5-py3-none-any.whl
+```
+
 ## 0.1.3 (9 November 2026)
 
 Saving fixed for sessions holding a Windows path; the search index under a name of its own.
